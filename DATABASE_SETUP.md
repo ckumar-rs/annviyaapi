@@ -36,27 +36,6 @@ If you prefer to run the scripts manually:
 - PostgreSQL client (`psql`) installed
 - Access to your Neon database
 
-#### Steps
-
-1. **Connect to your database:**
-   ```bash
-   psql "Host=ep-aged-cake-a1s32hg2-pooler.ap-southeast-1.aws.neon.tech;Database=storepilot;Username=neondb_owner;Password=npg_u8W4FEagdnoK;Ssl Mode=Require;Trust Server Certificate=true;"
-   ```
-
-2. **Run the schema script:**
-   ```bash
-   psql "Host=ep-aged-cake-a1s32hg2-pooler.ap-southeast-1.aws.neon.tech;Database=storepilot;Username=neondb_owner;Password=npg_u8W4FEagdnoK;Ssl Mode=Require;Trust Server Certificate=true;" -f Data/PostgreSQL/schema.sql
-   ```
-
-3. **Run the seed data script:**
-   ```bash
-   psql "Host=ep-aged-cake-a1s32hg2-pooler.ap-southeast-1.aws.neon.tech;Database=storepilot;Username=neondb_owner;Password=npg_u8W4FEagdnoK;Ssl Mode=Require;Trust Server Certificate=true;" -f Data/PostgreSQL/seed_data.sql
-   ```
-
-4. **Run migrations (if needed):**
-   ```bash
-   psql "Host=ep-aged-cake-a1s32hg2-pooler.ap-southeast-1.aws.neon.tech;Database=storepilot;Username=neondb_owner;Password=npg_u8W4FEagdnoK;Ssl Mode=Require;Trust Server Certificate=true;" -f Data/PostgreSQL/migration_add_cancellation_fields.sql
-   ```
 
 ### Option 3: Using .NET CLI Tool
 

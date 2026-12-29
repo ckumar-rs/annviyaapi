@@ -56,13 +56,13 @@ Write-Host ""
 Write-Host "If you prefer to run SQL scripts manually:" -ForegroundColor White
 Write-Host ""
 Write-Host "1. Connect to your Neon database:" -ForegroundColor Yellow
-Write-Host '   psql "Host=ep-aged-cake-a1s32hg2-pooler.ap-southeast-1.aws.neon.tech;Database=storepilot;Username=neondb_owner;Password=npg_u8W4FEagdnoK;Ssl Mode=Require;Trust Server Certificate=true;"' -ForegroundColor Gray
+Write-Host '   psql "Host=YOUR_NEON_HOST;Database=storepilot;Username=YOUR_NEON_USER;Password=YOUR_NEON_PASSWORD;Ssl Mode=Require;Trust Server Certificate=true;"' -ForegroundColor Gray
 Write-Host ""
 Write-Host "2. Run the schema script:" -ForegroundColor Yellow
-Write-Host '   psql "Host=ep-aged-cake-a1s32hg2-pooler.ap-southeast-1.aws.neon.tech;Database=storepilot;Username=neondb_owner;Password=npg_u8W4FEagdnoK;Ssl Mode=Require;Trust Server Certificate=true;" -f Data\PostgreSQL\schema.sql' -ForegroundColor Gray
+Write-Host '   psql "Host=YOUR_NEON_HOST;Database=storepilot;Username=YOUR_NEON_USER;Password=YOUR_NEON_PASSWORD;Ssl Mode=Require;Trust Server Certificate=true;" -f Data\PostgreSQL\schema.sql' -ForegroundColor Gray
 Write-Host ""
 Write-Host "3. Run the seed data script:" -ForegroundColor Yellow
-Write-Host '   psql "Host=ep-aged-cake-a1s32hg2-pooler.ap-southeast-1.aws.neon.tech;Database=storepilot;Username=neondb_owner;Password=npg_u8W4FEagdnoK;Ssl Mode=Require;Trust Server Certificate=true;" -f Data\PostgreSQL\seed_data.sql' -ForegroundColor Gray
+Write-Host '   psql "Host=YOUR_NEON_HOST;Database=storepilot;Username=YOUR_NEON_USER;Password=YOUR_NEON_PASSWORD;Ssl Mode=Require;Trust Server Certificate=true;" -f Data\PostgreSQL\seed_data.sql' -ForegroundColor Gray
 Write-Host ""
 
 # Ask user what they want to do
@@ -89,13 +89,13 @@ switch ($choice) {
         Write-Host ""
         Write-Host "Connection String Details:" -ForegroundColor Cyan
         Write-Host "=========================" -ForegroundColor Cyan
-        Write-Host "Host: ep-aged-cake-a1s32hg2-pooler.ap-southeast-1.aws.neon.tech" -ForegroundColor White
+        Write-Host "Host: YOUR_NEON_HOST" -ForegroundColor White
         Write-Host "Database: storepilot" -ForegroundColor White
-        Write-Host "Username: neondb_owner" -ForegroundColor White
+        Write-Host "Username: YOUR_NEON_USER" -ForegroundColor White
         Write-Host "SSL Mode: Require" -ForegroundColor White
         Write-Host ""
         Write-Host "Full Connection String:" -ForegroundColor Yellow
-        Write-Host "Host=ep-aged-cake-a1s32hg2-pooler.ap-southeast-1.aws.neon.tech;Database=storepilot;Username=neondb_owner;Password=npg_u8W4FEagdnoK;Ssl Mode=Require;Trust Server Certificate=true;" -ForegroundColor Gray
+        Write-Host "Host=YOUR_NEON_HOST;Database=storepilot;Username=YOUR_NEON_USER;Password=YOUR_NEON_PASSWORD;Ssl Mode=Require;Trust Server Certificate=true;" -ForegroundColor Gray
         Write-Host ""
     }
     "3" {
