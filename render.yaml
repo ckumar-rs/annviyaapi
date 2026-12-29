@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: annviyaapi
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/version/health
+    plan: free
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: Database__AutoInitialize
+        value: "false"
+      - key: Database__RunMigrationsOnStartup
+        value: "true"
+      - key: Database__SeedData
+        value: "false"
+      - key: Jwt__Issuer
+        value: StorePilot
+      - key: Jwt__Audience
+        value: StorePilotClient
+      - key: Recaptcha__GuestCheckoutOptional
+        value: "true"

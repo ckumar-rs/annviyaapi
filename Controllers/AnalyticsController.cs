@@ -1,0 +1,153 @@
+using ECommerce.DTOs;
+using ECommerce.Services;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+
+namespace ECommerce.Controllers;
+
+[ApiController]
+[Route("api/admin/[controller]")]
+[Authorize(Policy = "StoreAdmin")]
+public class AnalyticsController : ControllerBase
+{
+    private readonly IAnalyticsService _analyticsService;
+
+    public AnalyticsController(IAnalyticsService analyticsService)
+    {
+        _analyticsService = analyticsService;
+    }
+
+    [HttpGet("dashboard")]
+    [ProducesResponseType(typeof(DashboardStatsResponse), 200)]
+    public async Task<IActionResult> GetDashboardStats(
+        [FromQuery] string? startDate = null,
+        [FromQuery] string? endDate = null)
+    {
+        var (parsedStartDate, parsedEndDate) = ParseDateRange(startDate, endDate);
+        var stats = await _analyticsService.GetDashboardStatsAsync(parsedStartDate, parsedEndDate);
+
+        return Ok(new DashboardStatsResponse
+        {
+            TotalOrders = stats.TotalOrders,
+            CompletedOrders = stats.CompletedOrders,
+            PendingOrders = stats.PendingOrders,
+            TotalRevenue = stats.TotalRevenue,
+            AverageOrderValue = stats.AverageOrderValue,
+            TotalCustomers = stats.TotalCustomers,
+            Period = new { StartDate = stats.StartDate, EndDate = stats.EndDate }
+        });
+    }
+
+    [HttpGet("orders/summary")]
+    [ProducesResponseType(typeof(OrdersSummaryResponse), 200)]
+    public async Task<IActionResult> GetOrdersSummary(
+        [FromQuery] string? startDate = null,
+        [FromQuery] string? endDate = null)
+    {
+        var (parsedStartDate, parsedEndDate) = ParseDateRange(startDate, endDate);
+        var summary = await _analyticsService.GetOrdersSummaryAsync(parsedStartDate, parsedEndDate);
+
+        return Ok(new OrdersSummaryResponse
+        {
+            ByStatus = summary.ByStatus.Select(s => new StatusSummary
+            {
+                Status = s.Status,
+                Count = s.Count,
+                TotalAmount = s.TotalAmount
+            }).ToList(),
+            Period = new { StartDate = summary.StartDate, EndDate = summary.EndDate }
+        });
+    }
+
+    [HttpGet("revenue")]
+    [ProducesResponseType(typeof(RevenueStatsResponse), 200)]
+    public async Task<IActionResult> GetRevenueStats(
+        [FromQuery] string? startDate = null,
+        [FromQuery] string? endDate = null)
+    {
+        var (parsedStartDate, parsedEndDate) = ParseDateRange(startDate, endDate);
+        var revenue = await _analyticsService.GetRevenueStatsAsync(parsedStartDate, parsedEndDate);
+
+        return Ok(new RevenueStatsResponse
+        {
+            DailyRevenue = revenue.DailyRevenue.Select(d => new DailyRevenue
+            {
+                Date = d.Date,
+                Revenue = d.Revenue,
+                OrderCount = d.OrderCount
+            }).ToList(),
+            Period = new { StartDate = revenue.StartDate, EndDate = revenue.EndDate }
+        });
+    }
+
+    [HttpGet("products/top-selling")]
+    [ProducesResponseType(typeof(List<TopProductResponse>), 200)]
+    public async Task<IActionResult> GetTopSellingProducts(
+        [FromQuery] int limit = 10,
+        [FromQuery] string? startDate = null,
+        [FromQuery] string? endDate = null)
+    {
+        var (parsedStartDate, parsedEndDate) = ParseDateRange(startDate, endDate);
+        var topProducts = await _analyticsService.GetTopSellingProductsAsync(limit, parsedStartDate, parsedEndDate);
+
+        return Ok(topProducts.Select(p => new TopProductResponse
+        {
+            ProductId = p.ProductId,
+            ProductName = p.ProductName,
+            Price = p.Price,
+            TotalQuantitySold = p.TotalQuantitySold,
+            TotalRevenue = p.TotalRevenue
+        }).ToList());
+    }
+
+    [HttpGet("time-series")]
+    [ProducesResponseType(typeof(List<TimeSeriesDataResponse>), 200)]
+    public async Task<IActionResult> GetTimeSeriesData(
+        [FromQuery] string? startDate = null,
+        [FromQuery] string? endDate = null,
+        [FromQuery] string groupBy = "day")
+    {
+        var (parsedStartDate, parsedEndDate) = ParseDateRange(startDate, endDate);
+        var timeSeries = await _analyticsService.GetTimeSeriesDataAsync(parsedStartDate, parsedEndDate, groupBy);
+        return Ok(timeSeries.Select(t => new TimeSeriesDataResponse
+        {
+            Date = t.Date,
+            TotalOrders = t.TotalOrders,
+            CompletedOrders = t.CompletedOrders,
+            TotalRevenue = t.TotalRevenue,
+            AverageOrderValue = t.AverageOrderValue,
+            TotalCustomers = t.TotalCustomers
+        }).ToList());
+    }
+
+    [HttpGet("conversion")]
+    [ProducesResponseType(typeof(ConversionMetrics), 200)]
+    public async Task<IActionResult> GetConversionMetrics(
+        [FromQuery] string? startDate = null,
+        [FromQuery] string? endDate = null)
+    {
+        var (parsedStartDate, parsedEndDate) = ParseDateRange(startDate, endDate);
+        return Ok(await _analyticsService.GetConversionMetricsAsync(parsedStartDate, parsedEndDate));
+    }
+
+    /// <summary>
+    /// Parse YYYY-MM-DD query params as UTC calendar dates (no local timezone shift).
+    /// </summary>
+    private static (DateTime? Start, DateTime? End) ParseDateRange(string? startDate, string? endDate)
+    {
+        DateTime? parsedStartDate = null;
+        DateTime? parsedEndDate = null;
+
+        if (!string.IsNullOrWhiteSpace(startDate) && DateTime.TryParse(startDate, out var start))
+        {
+            parsedStartDate = DateTime.SpecifyKind(start.Date, DateTimeKind.Utc);
+        }
+
+        if (!string.IsNullOrWhiteSpace(endDate) && DateTime.TryParse(endDate, out var end))
+        {
+            parsedEndDate = DateTime.SpecifyKind(end.Date.AddDays(1).AddTicks(-1), DateTimeKind.Utc);
+        }
+
+        return (parsedStartDate, parsedEndDate);
+    }
+}

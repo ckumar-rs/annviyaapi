@@ -1,0 +1,38 @@
+# Build artifacts
+bin/
+obj/
+publish/
+
+# Logs
+logs/
+*.log
+
+# Test results and coverage
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
+coverage/
+
+# IDE/tooling
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userprefs
+*.DotSettings.user
+
+# Local configuration and secrets
+.env
+.env.*
+appsettings.Development.json
+appsettings.Local.json
+appsettings.*.local.json
+!appsettings.json
+!appsettings.Production.json
+!appsettings.Development.json.example
+
+# OS files
+.DS_Store
+Thumbs.db
